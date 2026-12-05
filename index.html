@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Area de una figura</title>
+</head>
+<body>
+    <h1>Area de una figura geometrica</h1>
+    <form>
+        figura:
+        <select id="figura">
+            <option value="cuadrado">cuadrado</option>
+            <option value="rectangulo">rectangulo</option>
+            <option value="triangulo">triangulo</option>
+            <option value="circulo">circulo</option>
+        </select>
+        <br><br>
+        valor 1 (lado, base o radio):
+        <input type="number" id="valor1"><br><br>
+        valor 2 (altura, solo rectangulo y triangulo):
+        <input type="number" id="valor2"><br><br>
+
+        <button type="button" onclick="calcularArea()">Calcular area</button>
+    </form>
+    <script>
+        function calcularArea(){
+            var figura = document.getElementById("figura").value;
+            var valor1 = parseFloat(document.getElementById("valor1").value);
+            var valor2 = parseFloat(document.getElementById("valor2").value);
+            var area = 0 ;
+            if (figura == "cuadrado"){ area = valor1 * valor1;}
+            else if (figura == "rectangulo") {
+                area = valor1 * valor2;
+            }else if (figura == "rectangulo"){
+                area = valor1 * valor2;
+            }else if (figura == triangulo){
+                area = (valor1 * valor2) / 2;
+            }else if (figura == "circulo"){
+                area = 3.1416 * valor1 * valor1;
+            }
+
+            if (isNaN(area)) {
+                alert("escribe los valores que pide la figura");
+                return;
+            }
+            alert("el area del " + figura + "es: " + area);
+
+        }
+    </script>
+</body>
+</html>
